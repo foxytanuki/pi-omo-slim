@@ -2,9 +2,9 @@
 
 # pi-omo-slim
 
-**Multi-model specialist subagents for [`pi`](https://pi.earendil.works) — fast explorers, careful oracles, polished designers.**
+**Multi-model specialist subagents for [`pi`](https://pi.dev/) — fast explorers, careful oracles, polished designers.**
 
-[![pi package](https://img.shields.io/badge/pi-package-7c3aed)](https://pi.earendil.works)
+[![pi package](https://img.shields.io/badge/pi-package-7c3aed)](https://pi.dev/)
 [![status](https://img.shields.io/badge/status-experimental-orange)](#)
 [![inspired by](https://img.shields.io/badge/inspired_by-oh--my--opencode--slim-blue)](https://github.com/alvinunreal/oh-my-opencode-slim)
 
@@ -12,7 +12,7 @@
 
 ---
 
-A drop-in package for the [`pi`](https://pi.earendil.works) coding agent that adds a roster of **purpose-built subagents** and a `subagent` tool to delegate work to them. Each agent picks its own model, reasoning budget, and tool surface — so you can route work by cost, latency, and quality instead of running everything through one model.
+A drop-in package for the [`pi`](https://pi.dev/) coding agent that adds a roster of **purpose-built subagents** and a `subagent` tool to delegate work to them. Each agent picks its own model, reasoning budget, and tool surface — so you can route work by cost, latency, and quality instead of running everything through one model.
 
 Inspired by [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim).
 
@@ -62,6 +62,21 @@ The package registers the `subagent` tool and bundles its agents — nothing els
 | Command              | Description                                              |
 | -------------------- | -------------------------------------------------------- |
 | `/orchestrate <task>` | Activate orchestrator mode with specialist delegation    |
+
+<details>
+<summary>Always-on without <code>/orchestrate</code></summary>
+
+`/orchestrate` is a one-shot prompt. To make `pi` always aware of the
+roster, copy the body of [`prompts/orchestrate.md`](prompts/orchestrate.md)
+into one of:
+
+- `~/.pi/AGENTS.md` — user-wide, every session
+- `./AGENTS.md` — repo root, that project only
+
+Trade-off: a few hundred tokens per turn in exchange for never typing the
+slash command. Prefer `/orchestrate` if you only delegate occasionally.
+
+</details>
 
 ### The `subagent` tool
 
@@ -164,4 +179,4 @@ pi-omo-slim/
 ## 🙏 Credits
 
 - [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) — original inspiration and roster design
-- [`pi`](https://pi.earendil.works) — the coding agent runtime this plugs into
+- [`pi`](https://pi.dev/) — the coding agent runtime this plugs into
